@@ -1,0 +1,26 @@
+#!/usr/bin/make -f
+
+include /usr/share/dpkg/default.mk
+
+export DEB_BUILD_MAINT_OPTIONS = hardening=+all
+
+ifeq (,$(filter nocheck,$(DEB_BUILD_OPTIONS)))
+  BUILD_TESTING=ON
+else
+  BUILD_TESTING=OFF
+endif
+
+%:
+	dh $@ --buildsystem=cmake
+
+CMAKE_EXTRA_FLAGS += \
+	-DCMAKE_BUILD_TYPE=Release \
+	-DBUILD_SHARED_LIBS:BOOL=ON \
+	-DVVDEC_INSTALL_VVDECAPP:BOOL=ON \
+	-DVVDEC_ENABLE_BUILD_TYPE_POSTFIX:BOOL=OFF \
+	-DVVDEC_ENABLE_BITSTREAM_DOWNLOAD:BOOL=$(BUILD_TESTING) \
+	-DVVDEC_INSTALL_VVDECAPP:BOOL=ON \
+	-DVVDEC_ENABLE_LINK_TIME_OPT:BOOL=OFF \
+
+override_dh_auto_configure:
+	dh_auto_configure -- $(CMAKE_EXTRA_FLAGS)

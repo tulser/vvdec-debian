@@ -1,0 +1,58 @@
+Source: vvdec
+Section: video
+Priority: optional
+Maintainer: W. Connor Yates <self@wcyates.xyz>
+Homepage: https://github.com/fraunhoferhhi/vvdec
+Standards-Version: 4.7.2
+Build-Depends: debhelper-compat (= 13),
+               cmake (>= 3.13)
+Rules-Requires-Root: no
+
+Package: vvdec
+Section: video
+Priority: optional
+Architecture: any
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+Description: Fraunhofer Versatile Video Coding (VVC) decoder
+ vvdec is a commandline decoder for decoding H.266/Versatile Video Coding (VVC)
+ video streams.
+
+Package: libvvdec-dev
+Section: libdevel
+Priority: optional
+Architecture: any
+Depends: libvvdec-3 (= ${binary:Version}),
+         ${misc:Depends}
+Multi-Arch: same
+Description: Fraunhofer Versatile Video Coding (VVC) decoder (development files)
+ libvvdec is a decoding library for decoding H.266/Versatile Video Coding (VVC)
+ video streams.
+ .
+ This is the development package which contains headers and libraries for
+ libvvdec.
+
+Package: libvvdec-3
+Section: libs
+Priority: optional
+Architecture: any
+Depends: ${shlibs:Depends},
+         ${misc:Depends},
+Multi-Arch: same
+Description: Fraunhofer Versatile Video Coding (VVC) decoder (shared library)
+ libvvdec is a decoding library for decoding H.266/Versatile Video Coding (VVC)
+ video streams.
+ .
+ This package contains the shared library.
+
+Package: libvvdec-doc
+Section: doc
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Fraunhofer Versatile Video Coding (VVC) decoder (documentation)
+ libvvdec is a decoding library for decoding H.266/Versatile Video Coding (VVC)
+ video streams.
+ .
+ This package contains documentation for the command line decoder and the
+ shared library.

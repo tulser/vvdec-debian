@@ -1,0 +1,5 @@
+usr/include/vvdec/*.h
+usr/lib/*/libvvdec.so
+usr/lib/*/cmake/vvdec/*.cmake
+usr/lib/*/pkgconfig/*.pc
+
